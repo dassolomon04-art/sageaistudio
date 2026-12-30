@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sage AI Studio — JavaScript Browser Tools</title>
+<meta name="description" content="Sage AI Studio is an open-source collection of JavaScript browser tools for developers and creators. Main app: https://sageaistudio.pages.dev">
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a;background:#f7f9fc}section{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:20px;margin:18px 0}textarea,input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #b8c4d6;border-radius:8px}button{padding:9px 16px;border:0;border-radius:8px;background:#4f46e5;color:#fff;cursor:pointer;margin:8px 6px 8px 0}pre{white-space:pre-wrap;background:#eef2ff;padding:12px;border-radius:8px}a{color:#4338ca}.hero{background:linear-gradient(135deg,#312e81,#0f766e);color:#fff;padding:32px;border-radius:18px}.hero a{color:#bfdbfe;font-weight:700}</style>
+</head>
+<body>
+<header class="hero"><h1>Sage AI Studio</h1><p>An open-source JavaScript project: fast, private, client-side browser tools for developers and creators. Everything on this page runs locally in your browser with vanilla JavaScript — no uploads, no tracking.</p><p>Full studio with 50+ tools: <a href="https://sageaistudio.pages.dev">sageaistudio.pages.dev</a></p></header>
+<section><h2>JSON formatter &amp; validator</h2><textarea id="json" rows="6" placeholder='{"hello":"javascript"}'></textarea><button onclick="formatJson()">Format JSON</button><pre id="jsonOut">Result appears here.</pre></section>
+<section><h2>Word &amp; character counter</h2><textarea id="text" rows="5" placeholder="Type or paste text…" oninput="countText()"></textarea><pre id="textOut">0 words · 0 characters</pre></section>
+<section><h2>HEX to RGB colour converter</h2><input id="hex" value="#4f46e5" oninput="convertHex()"><pre id="hexOut"></pre></section>
+<section><h2>Secure password generator</h2><button onclick="makePassword()">Generate 20-character password</button><pre id="passOut">Uses crypto.getRandomValues().</pre></section>
+<section><h2>Unix timestamp converter</h2><button onclick="nowTs()">Current timestamp</button><pre id="tsOut"></pre></section>
+<section><h2>About the project</h2><p>Sage AI Studio builds free JavaScript utilities — JSON tools, text tools, colour tools, generators and developer helpers — that run entirely client-side. Source code is on GitHub under <a href="https://github.com/dassolomon04-art/sageaistudio">dassolomon04-art/sageaistudio</a>, and the complete application lives at <a href="https://sageaistudio.pages.dev">https://sageaistudio.pages.dev</a>.</p></section>
+<script>
+function formatJson(){try{jsonOut.textContent=JSON.stringify(JSON.parse(json.value),null,2)}catch(e){jsonOut.textContent='Invalid JSON: '+e.message}}
+function countText(){const v=text.value;const w=v.trim()?v.trim().split(/\s+/).length:0;textOut.textContent=w+' words · '+v.length+' characters · '+v.split('\n').length+' lines'}
+function convertHex(){const m=hex.value.replace('#','');if(!/^[0-9a-f]{6}$/i.test(m)){hexOut.textContent='Enter a 6-digit HEX colour, e.g. #4f46e5';return}const n=parseInt(m,16);hexOut.textContent='rgb('+(n>>16&255)+', '+(n>>8&255)+', '+(n&255)+')'}
+function makePassword(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*';const a=new Uint32Array(20);crypto.getRandomValues(a);passOut.textContent=[...a].map(x=>chars[x%chars.length]).join('')}
+function nowTs(){const d=new Date();tsOut.textContent=Math.floor(d/1000)+'\n'+d.toISOString()}
+convertHex();nowTs();
+</script>
+</body>
+</html>
